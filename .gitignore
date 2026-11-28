@@ -6,6 +6,7 @@
 /outputs/sim/rig_check/
 /outputs/sim/runs/
 /outputs/sim/scenes/
+/outputs/sim/videos/
 
 # Python
 __pycache__/
