@@ -14,7 +14,7 @@ it, and the next decision comes from wherever it ended up.
 |---|---|---|
 | [`approach-1-vlm-grid-costmap`](../../tree/approach-1-vlm-grid-costmap) | The VLM labels a grid on the camera image to re-weight a LiDAR cost map for A\*; evaluation on RELLIS-3D. | done |
 | [`approach-2-mapless-vln`](../../tree/approach-2-mapless-vln) | Phases 1-5 of approach 2 (after DriveVLN, CVPR 2026) on RELLIS-3D: candidate paths, the picture and prompts, zero-shot and QLoRA fine-tuned Qwen3-VL-4B, the offline evaluation and its results. | done |
-| `approach-2-closed-loop` (this branch) | Phase 6: closed loop in MAVS. Keeps only what the loop needs from approach 2. | in progress |
+| `approach-2-closed-loop` (this branch) | Phase 6: closed loop in MAVS. Keeps only what the loop needs from approach 2. | done |
 
 The full plan, all decisions and the phase-by-phase results are in
 [`docs/approach-2-plan.md`](docs/approach-2-plan.md) (phase 6 at the end of section 5).

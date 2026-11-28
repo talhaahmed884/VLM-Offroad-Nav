@@ -603,6 +603,8 @@ Decisions at closing (the user accepted my recommendations, 2026-11-24):
 
 ### Phase 6: closed loop in MAVS (branch `approach-2-closed-loop`)
 
+**Status (2026-11-28): done, closed by the user** ("Close phase 6"). Steps 6.1-6.5 and the videos are verified by the user's runs; the general-ability check is covered by 6.2 / 6.5. Not done (reported as limitations): a "metres in the bushes" measure (bushes are not collisions, and driving through them only shows as distance from the route) and repeated runs with varied starts (one deterministic run per chooser, scene and mode, so pass counts have no intervals).
+
 **Started 2026-11-24** (the user: "we now start the phase 6"; simulator: **MAVS**, the Mississippi
 State University Autonomous Vehicle Simulator, already built on the user's PC at
 `C:\Users\talha\source\repos\MAVS`, Python API `src/mavs_python/mavs_interface.py`, ctypes over
@@ -920,6 +922,9 @@ by the user yet).** `scripts/sim_record.py` (`run_all.py` step `sim_videos`) →
 - Self-check: `blocked_finetuned_modeA` and `fork-right_finetuned_modeB` replayed identically
   to the saved runs. Highlights (`HIGHLIGHTS`): both VLMs on fork-right Mode B, both on the
   curves Mode A, fine-tuned on the half-wall and on the blocked trail.
+- **Verified 2026-11-28: the user recorded all 42 runs** (`--all`): 42 readable MP4s (6.4 GB), each as long as its saved run's driving time, so every replay ran to the end.
+
+**General-ability check (moved here from phase 5): covered by steps 6.2 and 6.5** (user decision 2026-11-28: "Count 6.5 as it"). The plan's check was to run non-RELLIS images (e.g. from the simulator) and see that the fine-tuned model still judges drivable ground sensibly. MAVS pictures are not RELLIS, and zero-shot runs next to fine-tuned: on them the fine-tuned model still picks drivable trail paths (100% valid answers, 5/5 Mode A tests, holds the curves where zero-shot drifts out), but it ignores the direction word, never says stop and calls every path 'all' in 77% of answers, even with a wall in view. So fine-tuning kept the trail-following and lost the instruction-following and the caution.
 
 ### Phase 6 notes kept from the plan
 - An off-road simulator (e.g. Isaac Sim, AirSim/Colosseum, BeamNG, or an off-road CARLA map)
